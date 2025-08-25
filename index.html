@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cookie&family=Dancing+Script:wght@400..700&family=Dynalight&family=Italianno&family=Libertinus+Mono&family=Manufacturing+Consent&family=Mea+Culpa&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Romanesco&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Winky+Sans:ital,wght@0,300..900;1,300..900&family=Xanh+Mono:ital@0;1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+    <script src="./script.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body style="background-color: rgb(130, 122, 137);">
+    <div>
+        <h3 style="font-weight: bold; text-shadow: 6px 7px 8px; color: rgb(46, 45, 44); font-size: xx-large;"
+            class="text-center pt-8  m-5">CALCULATOR</h3>
+    </div>
+
+    <div class="flex justify-center pt-10">
+        <div class="block w-115 h-115 p-3 bg-gray-700 border border-gray-700 rounded-lg"
+            style="box-shadow: 5px 6px 7px rgb(28, 29, 31);">
+
+            <input id="result" type="text" placeholder="Enter"
+                class="block w-110 h-15 p-3  bg-gray-700 border border-gray-100 rounded-lg">
+            <div class="flex pt-3 gap-2">
+                <button type="button" onclick="displayNumber(7)"
+                    class="block w-30 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100">7</button>
+                <button type="button" onclick="displayNumber(8)"
+                    class="block w-30 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100">8</button>
+                <button type="button" onclick="displayNumber(9)"
+                    class="block w-30 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100">9</button>
+                <button type="button" onclick="displayNumber('*')"
+                    class="block w-30 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100">x</button>
+            </div>
+
+            <div class="flex pt-3 gap-2">
+                <button type="button" onclick="displayNumber(4)"
+                    class="block w-30 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100">4</button>
+                <button type="button" onclick="displayNumber(5)"
+                    class="block w-30 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100">5</button>
+                <button type="button" onclick="displayNumber(6)"
+                    class="block w-30 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100">6</button>
+                <button type="button" onclick="displayNumber('-')"
+                    class="block w-30 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100">-</button>
+            </div>
+
+            <div class="flex pt-3 gap-2">
+                <button type="button" onclick="displayNumber(1)"
+                    class="block w-30 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100">1</button>
+                <button type="button" onclick="displayNumber(2)"
+                    class="block w-30 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100">2</button>
+                <button type="button" onclick="displayNumber(3)"
+                    class="block w-30 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100">3</button>
+                <button type="button" onclick="displayNumber('+')"
+                    class="block w-30 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100">+</button>
+            </div>
+
+
+            <div class="flex pt-3 gap-2">
+                <button type="button" onclick="clearText()"
+                    class="block w-30 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100">AC</button>
+                <button type="button" onclick="displayNumber(0)"
+                    class="block w-30 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100">0</button>
+                <button type="button" onclick="displayNumber('/')"
+                    class="block w-30 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100">/</button>
+                <button type="button" onclick="calculate()"
+                    class="block w-30 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100">=</button>
+            </div>
+
+
+            <div class="flex pt-3 gap-2">
+                <button type="button" onclick="lastDigit()"
+                    class="block w-110 h-15 bg-gray-700 border border-gray-100 rounded-lg hover:bg-gray-100"><i class="fa-solid fa-xmark fa-lg" style="color: #111212;"></i></button>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
